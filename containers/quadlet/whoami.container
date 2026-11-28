@@ -1,0 +1,29 @@
+# Example Quadlet: a container run as a systemd *user* service.
+#
+# Install:  cp whoami.container ~/.config/containers/systemd/
+#           systemctl --user daemon-reload
+#           systemctl --user start whoami
+# Check:    curl localhost:8080      journalctl --user -u whoami
+# Remove:   systemctl --user stop whoami
+#           rm ~/.config/containers/systemd/whoami.container
+#           systemctl --user daemon-reload
+#
+# Quadlet turns this file into whoami.service on daemon-reload. Because linger
+# is on, [Install] makes it start at boot without anyone logging in.
+
+[Unit]
+Description=whoami test web server (example quadlet)
+
+[Container]
+Image=docker.io/traefik/whoami:latest
+ContainerName=whoami
+# Bind to localhost only; use 0.0.0.0:8080:80 to expose it on the LAN/tailnet.
+PublishPort=127.0.0.1:8080:80
+# Picked up by podman-auto-update.timer (pulls newer images daily).
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

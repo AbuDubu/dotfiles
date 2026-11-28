@@ -5,7 +5,7 @@
 #   ./packages/toolchains.sh            everything
 #   ./packages/toolchains.sh rust ocaml only the named ones
 #
-# Steps: rust, cargo-tools, ocaml, haskell, python. Run ./fedora.sh first
+# Steps: rust, cargo-tools, ocaml, haskell, python, containers. Run ./fedora.sh first
 # (it installs the C libraries these build against). Shell PATH setup lives
 # in fish/conf.d/paths.fish, so nothing here edits your rc files.
 set -euo pipefail
@@ -80,7 +80,19 @@ python() {
     uv tool install --upgrade ipython
 }
 
-ALL=(rust cargo_tools ocaml haskell python)
+containers() {
+    step "Podman (rootless, user services)"
+    have podman || { echo "podman missing - run fedora.sh first" >&2; return 1; }
+    # Docker-compatible API socket at $XDG_RUNTIME_DIR/podman/podman.sock, for
+    # tools that talk to Docker's API (testcontainers, lazydocker, IDEs...).
+    systemctl --user enable --now podman.socket
+    # Daily pull of newer images for containers marked AutoUpdate=registry.
+    systemctl --user enable --now podman-auto-update.timer
+    # Lets user services (quadlets) start at boot without anyone logged in.
+    loginctl show-user "$USER" -p Linger | grep -q yes || loginctl enable-linger "$USER"
+}
+
+ALL=(rust cargo_tools ocaml haskell python containers)
 if [ $# -eq 0 ]; then set -- "${ALL[@]}"; fi
 for s in "$@"; do "${s//-/_}"; done
 

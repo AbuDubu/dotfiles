@@ -29,6 +29,9 @@ PKGS=(
     gmp-devel ncurses-devel libffi-devel zlib-ng-compat-devel
     bubblewrap m4 patch unzip openssl-devel
 
+    # ── containers (rootless podman; podman-docker adds a `docker` shim) ─
+    podman podman-compose podman-docker buildah skopeo distrobox toolbox
+
     # ── extra languages straight from Fedora ───────────────────────────
     golang zig
 
@@ -45,6 +48,9 @@ if systemctl is-active -q firewalld; then
         || firewall-cmd --permanent --add-port=60000-61000/udp
     firewall-cmd --reload
 fi
+
+# Silence podman-docker's "Emulate Docker CLI using podman" notice.
+touch /etc/containers/nodocker
 
 echo
 echo "done. Next: ./packages/toolchains.sh (no sudo)."

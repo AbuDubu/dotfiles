@@ -28,6 +28,11 @@ command -q atuin; and atuin init fish --disable-up-arrow | source
 # ── direnv: per-project env from .envrc ─────────────────────────────────────
 command -q direnv; and direnv hook fish | source
 
+# ── podman: let Docker-API tools find podman's socket ───────────────────────
+if command -q podman; and set -q XDG_RUNTIME_DIR; and test -S $XDG_RUNTIME_DIR/podman/podman.sock
+    set -gx DOCKER_HOST unix://$XDG_RUNTIME_DIR/podman/podman.sock
+end
+
 # ── eza as ls ───────────────────────────────────────────────────────────────
 if command -q eza
     alias ls 'eza --group-directories-first'
