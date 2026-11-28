@@ -14,3 +14,23 @@
 	ci = commit
 	last = log -1 HEAD
 	lg = log --oneline --graph --decorate --all
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	# ansi = syntax-highlight with the terminal's own 16 colours
+	syntax-theme = ansi
+	navigate = true
+	line-numbers = true
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true

@@ -7,9 +7,9 @@
 # Anything already at a destination that isn't the right symlink is moved to
 # ~/.dotfiles-backup/<timestamp>/ first - never deleted.
 #
-# This only links files and fetches tmux's plugin manager. It does not install
-# packages, Oh My Zsh, fonts, or Neovim plugins (nvim does that itself on its
-# first launch).
+# This only links files and fetches tmux's plugin manager. Packages and
+# toolchains are separate: sudo packages/fedora.sh, then packages/toolchains.sh.
+# Neovim installs its own plugins on first launch.
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -35,6 +35,9 @@ LINKS=(
     "tmux:.config/tmux"
     "ghostty:.config/ghostty"
     "helix:.config/helix"
+    "fish:.config/fish"
+    "btop:.config/btop"
+    "lazygit:.config/lazygit"
     "zsh/.zshrc:.zshrc"
     "zsh/.zshenv:.zshenv"
     "zsh/.zprofile:.zprofile"

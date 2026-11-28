@@ -117,3 +117,5 @@ export PATH="$PATH:$HOME/.config/emacs/bin"
 cmake() {
 	command cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "$@"
 }
+
+[ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env" # ghcup-env

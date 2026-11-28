@@ -1,4 +1,6 @@
-theme = "alabaster_dark"
+# Built-in theme that uses only the 16 ANSI palette slots, so helix follows
+# whatever theme the terminal has (see ghostty/config).
+theme = "base16_terminal"
 
 [editor]
 auto-format = true

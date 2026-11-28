@@ -1,0 +1,5 @@
+# lazygit's default theme already uses ANSI colour names. Show diffs through
+# delta so they match `git diff` (delta's syntax-theme is set in git/.gitconfig).
+git:
+  pagers:
+    - pager: delta --dark --paging=never

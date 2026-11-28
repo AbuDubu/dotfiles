@@ -3,3 +3,7 @@ tmux/plugins/
 
 # Per-machine symlink to ghostty/<os>.conf, created by install.sh
 ghostty/local.conf
+
+# fish: universal vars are per-machine state; copilot completion is generated
+fish/fish_variables
+fish/completions/copilot.fish

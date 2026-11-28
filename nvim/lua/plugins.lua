@@ -1,5 +1,4 @@
 vim.pack.add({
-    { src = "https://github.com/p00f/alabaster.nvim" },
     { src = "https://github.com/nvim-tree/nvim-web-devicons" },
     { src = "https://github.com/nvim-lua/plenary.nvim" },
     { src = "https://github.com/nvim-telescope/telescope.nvim" },
@@ -82,9 +81,8 @@ vim.keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
 
 -- Statusline ------------------------------------------------------------
 require("lualine").setup({
-    -- alabaster.nvim ships its own lualine theme (also &background-aware),
-    -- picked up here by name instead of "auto".
-    options = { theme = "alabaster", globalstatus = true },
+    -- "16color" uses only ANSI palette slots, so it follows the terminal theme.
+    options = { theme = "16color", globalstatus = true },
     -- lsp_status: attached server names + a spinner while they're indexing.
     sections = {
         lualine_x = { "lsp_status", "encoding", "fileformat", "filetype" },
