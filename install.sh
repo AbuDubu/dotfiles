@@ -17,16 +17,16 @@ BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 DRY=0
 
 case "${1:-}" in
-    "") ;;
-    -n | --dry-run) DRY=1 ;;
-    -h | --help)
-        sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
-        exit 0
-        ;;
-    *)
-        echo "unknown option: $1 (try --help)" >&2
-        exit 2
-        ;;
+"") ;;
+-n | --dry-run) DRY=1 ;;
+-h | --help)
+    sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    exit 0
+    ;;
+*)
+    echo "unknown option: $1 (try --help)" >&2
+    exit 2
+    ;;
 esac
 
 # "path in this repo:path relative to $HOME". Add a line here for new tools.
@@ -106,7 +106,7 @@ tpm_cloned=0
 echo
 if [ -d "$tpm_dir" ]; then
     echo "ok      tmux plugin manager (tpm)"
-elif command -v git > /dev/null 2>&1; then
+elif command -v git >/dev/null 2>&1; then
     echo "clone   tpm -> $tpm_dir"
     if run git clone --quiet --depth 1 https://github.com/tmux-plugins/tpm "$tpm_dir"; then
         tpm_cloned=1
