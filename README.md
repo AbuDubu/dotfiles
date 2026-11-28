@@ -47,7 +47,7 @@ Alabaster Dark (`ghostty/themes/alabaster_dark`).
 
 | Tool | How |
 |---|---|
-| nvim | `termguicolors = false` + built-in `default` scheme; lualine `16color` |
+| nvim | `termguicolors = false` + `nvim/colors/ansi.lua` (own scheme, every group mapped to a palette slot); lualine `16color` |
 | helix | built-in `base16_terminal` theme |
 | tmux | colour names only (`blue`, `brightblack`, `default`...). Status bar shows session, windows, `PREFIX`, date/time and hostname |
 | bat, delta | `ansi` syntax theme (`BAT_THEME`, `delta.syntax-theme`) |
