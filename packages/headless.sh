@@ -3,7 +3,8 @@
 #
 #   sudo ./packages/headless.sh
 #
-#   1. Keep running with the lid shut (logind ignores the lid switch).
+#   1. Lid shut on AC (or docked): keep running. Lid shut on battery: suspend
+#      as normal, so it doesn't drain sitting in a bag.
 #   2. Don't auto-suspend on AC at the GDM login screen (after a reboot,
 #      before anyone logs in). Your own session's setting is per-user:
 #        gsettings set org.gnome.settings-daemon.plugins.power \
@@ -19,12 +20,12 @@ USER_NAME="${SUDO_USER:?run this via sudo from your own user}"
 USER_HOME="$(getent passwd "$USER_NAME" | cut -d: -f6)"
 step() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 
-step "lid switch: ignore"
+step "lid switch: ignore on AC/docked, suspend on battery"
 install -d /etc/systemd/logind.conf.d
 cat > /etc/systemd/logind.conf.d/10-headless.conf <<'EOF'
-# Keep running with the lid closed, on battery, AC, or docked.
+# Lid closed on AC or docked: keep running (headless). On battery: suspend.
 [Login]
-HandleLidSwitch=ignore
+HandleLidSwitch=suspend
 HandleLidSwitchExternalPower=ignore
 HandleLidSwitchDocked=ignore
 EOF
